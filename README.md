@@ -28,7 +28,7 @@ The goal is to:
 ---
 
 ## 📊 Dataset Overview
-The dataset contains information about lead demographics, engagement behavior, and interaction history.
+The dataset contains 4,612 leads with demographic, engagement, and interaction-history features. No missing values or duplicate rows.
 
 ### Key Features:
 - Demographics: age, current_occupation  
@@ -45,23 +45,47 @@ The dataset contains information about lead demographics, engagement behavior, a
   - educational_channels, referral  
 
 ### Target Variable:
-- status → Converted (1) / Not Converted (0)
+- status → Converted (1) / Not Converted (0) — 29.9% of leads convert.
 
 ---
 
-## 🛠️ Approach (Planned)
-- Data cleaning and preprocessing  
-- Exploratory Data Analysis (EDA)  
-- Feature engineering  
-- Model building (Logistic Regression, Random Forest, etc.)  
-- Model evaluation using accuracy, precision, recall, and ROC-AUC  
+## 🛠️ Approach
+- Data cleaning and preprocessing (one-hot encoding, 80/20 train-test split)  
+- Exploratory Data Analysis (EDA) — univariate and bivariate  
+- Class-weighted Decision Tree and Random Forest models, tuned with `GridSearchCV`  
+- Model evaluation using accuracy, precision, recall, and F1-score  
 
 ---
 
-## 🔍 Expected Insights
-- Identify behavioral patterns of converting leads  
-- Understand which channels drive high-quality leads  
-- Evaluate engagement metrics as predictors of conversion  
+## 🛠️ Tech Stack
+- Python  
+- Pandas, NumPy  
+- Scikit-learn  
+- Matplotlib, Seaborn  
+
+See `requirements.txt` for exact packages.
+
+---
+
+## 📈 Results
+
+| Model | Train Accuracy | Test Accuracy | Recall | Precision | F1 |
+|---|---|---|---|---|---|
+| Decision Tree | 78.69% | 79.74% | 89.13% | 61.04% | 72.46% |
+| **Random Forest** | 83.76% | **82.99%** | 87.68% | 66.30% | 75.51% |
+
+Both models are tuned to prioritize recall, since missing a convertible lead is more costly to the business than following up on one that doesn't convert. **Random Forest is the stronger model overall** — similar recall to the Decision Tree, but meaningfully better precision and F1, with no sign of overfitting (train/test accuracy are close for both models).
+
+The most influential drivers of conversion: first interaction via the website (vs. mobile app), time spent on the website, and profile completion level. Marketing channels (print, digital, educational) contributed comparatively little to predictive performance.
+
+---
+
+## 🔍 Key Insights
+- Professionals convert at the highest rate, followed by unemployed leads, then students.
+- Leads with a fully completed profile convert far more often than those with a low-completion profile — profile completion is a strong signal of intent.
+- Leads who first interact via the website convert more than those who first interact via the mobile app.
+- Referral-sourced leads (only 2% of leads) convert at a substantially higher rate than non-referred leads.
+- Time spent on the website is the numeric feature most correlated with conversion (r ≈ 0.30); visit count and page views per visit are weak predictors on their own.
 
 ---
 
@@ -72,18 +96,12 @@ The dataset contains information about lead demographics, engagement behavior, a
 
 ---
 
-## 🛠️ Tech Stack (Planned)
-- Python  
-- Pandas, NumPy  
-- Scikit-learn  
-- Matplotlib, Seaborn  
-
----
-
-## 📈 Results
-🚧 To be updated after model development and evaluation
+## ▶️ How to Run
+1. Install dependencies: `pip install -r requirements.txt`
+2. Ensure `ExtraaLearn.csv` is in the same directory as the notebook
+3. Run `Learner Notebook - Full Code Version - Potential Customers Prediction.ipynb` top to bottom
 
 ---
 
 ## 👀 Status
-This project is currently under development. Code, models, and results will be added soon
+Complete. Decision Tree and Random Forest models trained, tuned, and evaluated; results above.
